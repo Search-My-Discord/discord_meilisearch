@@ -1,0 +1,39 @@
+services:
+  meilisearch:
+    image: getmeili/meilisearch:latest
+    container_name: meilisearch
+    ports:
+      - "7700:7700"
+    volumes:
+      - meilisearch_data:/meili_data
+    environment:
+      MEILI_MASTER_KEY: ${MEILISEARCH_MASTER_KEY}
+    restart: always
+
+  meilisearch-ui:
+    depends_on:
+      - meilisearch
+    image: riccoxie/meilisearch-ui:latest
+    container_name: meilisearch-ui
+    ports:
+      - "24900:24900"
+    environment:
+      MEILISEARCH_HOST: ${MEILISEARCH_HOST:-http://meilisearch:7700}
+    restart: always
+
+  bot:
+    depends_on:
+      - meilisearch
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL}
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      MEILISEARCH_HOST: ${MEILISEARCH_HOST:-http://meilisearch:7700}
+      MEILISEARCH_MASTER_KEY: ${MEILISEARCH_MASTER_KEY}
+      SEARCH_URL: ${SEARCH_URL}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+
+volumes:
+  meilisearch_data:

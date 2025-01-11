@@ -1,0 +1,61 @@
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+
+# Assume Python 3.12
+target-version = "py312"
+
+[lint]
+# Enable Pyflakes (`F`) and a subset of the pycodestyle (`E`)  codes by default.
+select = ["ALL"]
+ignore = [
+    "BLE001",
+    #     "COM812",
+    #     "COM819",
+    "D100",
+    "D104",
+    #     "D203",
+    #     "D213",
+    #     "D300",
+    "D401",
+    #     "E111",
+    #     "E114",
+    #     "E117",
+    #     "ISC001",
+    #     "ISC002",
+    #     "Q000",
+    #     "Q001",
+    #     "Q002",
+    #     "Q003",
+    #     "W191",
+]
+
+[per-file-ignores]
+# Ignore all directories named `tests`.
+# "tests/**" = ["INP001", "S101"]
